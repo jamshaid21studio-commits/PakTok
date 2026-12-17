@@ -1,0 +1,6 @@
+{
+  "name": "PakTok",
+  "description": "Short-video social feed app with sounds library, creator profiles, live camera, and rewards wallet.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

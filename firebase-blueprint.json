@@ -1,0 +1,188 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated PakTok creator profile, phone number, wallet balance, payment settings, and privacy preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Creator display name" },
+        "username": { "type": "string", "description": "Creator @handle" },
+        "phoneNumber": { "type": "string", "description": "User phone number" },
+        "bio": { "type": "string", "description": "Creator bio" },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["", "JazzCash", "Easypaisa", "Bank Account"],
+          "description": "Selected withdrawal method"
+        },
+        "paymentNumber": { "type": "string", "description": "Payout mobile or bank account number" },
+        "coins": { "type": "integer", "description": "Current PakTok wallet coin balance" },
+        "totalEarned": { "type": "integer", "description": "Lifetime coins earned" },
+        "lastDailyClaimDay": { "type": "string", "description": "Last daily reward claim date YYYY-MM-DD" },
+        "blueTickVerified": { "type": "boolean", "description": "Whether creator profile shows verified blue tick" },
+        "followingCount": { "type": "integer", "description": "Number of accounts followed" },
+        "followersCount": { "type": "integer", "description": "Follower count" },
+        "likesCount": { "type": "integer", "description": "Total profile likes" },
+        "privacyVideoVisibility": {
+          "type": "string",
+          "enum": ["Sub Log", "Sirf Followers", "Sirf Main"],
+          "description": "Who can watch uploaded videos"
+        },
+        "privacyComments": {
+          "type": "string",
+          "enum": ["Sub Log", "Sirf Followers", "Koi Nahi"],
+          "description": "Who can comment"
+        },
+        "privacyDownloadAllowed": { "type": "boolean", "description": "Whether video downloads are allowed" },
+        "privacyGiftsFrom": {
+          "type": "string",
+          "enum": ["Sub Log", "Sirf Followers"],
+          "description": "Who can send gifts"
+        },
+        "privacyMessagesFrom": {
+          "type": "string",
+          "enum": ["Sub Log", "Sirf Followers", "Koi Nahi"],
+          "description": "Who can message"
+        },
+        "privacyAccountPrivate": { "type": "boolean", "description": "Whether account is private" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "displayName",
+        "username",
+        "bio",
+        "paymentMethod",
+        "paymentNumber",
+        "coins",
+        "totalEarned",
+        "lastDailyClaimDay",
+        "blueTickVerified",
+        "followingCount",
+        "followersCount",
+        "likesCount",
+        "privacyVideoVisibility",
+        "privacyComments",
+        "privacyDownloadAllowed",
+        "privacyGiftsFrom",
+        "privacyMessagesFrom",
+        "privacyAccountPrivate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "UserVideo": {
+      "title": "UserVideo",
+      "description": "Video post uploaded by the user with title, hashtags, selected sound, feed audience, and local/remote URI.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "title": { "type": "string", "description": "Video title" },
+        "hashtags": { "type": "string", "description": "Hashtag string" },
+        "soundLabel": { "type": "string", "description": "Selected sound label" },
+        "creatorHandle": { "type": "string", "description": "Creator @handle" },
+        "videoUri": { "type": "string", "description": "Playable video URI" },
+        "likesCount": { "type": "integer", "description": "Video likes count" },
+        "commentsCount": { "type": "integer", "description": "Video comments count" },
+        "likedByMe": { "type": "boolean", "description": "Whether user liked the video" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": [
+        "userId",
+        "title",
+        "hashtags",
+        "soundLabel",
+        "creatorHandle",
+        "videoUri",
+        "likesCount",
+        "commentsCount",
+        "likedByMe",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "User comment on a PakTok video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "videoId": { "type": "string", "description": "Target video identifier" },
+        "authorHandle": { "type": "string", "description": "Comment author handle" },
+        "text": { "type": "string", "description": "Comment message body" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "videoId", "authorHandle", "text", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "WalletTransaction",
+      "description": "Wallet coin ledger entry for rewards, gifts, purchases, and withdrawals.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "txType": {
+          "type": "string",
+          "enum": [
+            "DAILY_REWARD",
+            "UPLOAD_BONUS",
+            "LIKE_BONUS",
+            "COMMENT_BONUS",
+            "FOLLOW_BONUS",
+            "GIFT_SENT",
+            "COINS_BOUGHT",
+            "WITHDRAW",
+            "LIVE_GIFT"
+          ],
+          "description": "Transaction category"
+        },
+        "amountCoins": { "type": "integer", "description": "Coin delta" },
+        "description": { "type": "string", "description": "Human-readable transaction note" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["userId", "txType", "amountCoins", "description", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "In-app notification item for activity, rewards, comments, uploads, and account updates.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "notifType": {
+          "type": "string",
+          "enum": ["WELCOME", "LIKE", "COMMENT", "FOLLOW", "GIFT", "WALLET", "UPLOAD"],
+          "description": "Notification category"
+        },
+        "title": { "type": "string", "description": "Notification title" },
+        "message": { "type": "string", "description": "Notification body" },
+        "unread": { "type": "boolean", "description": "Whether notification is unread" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" }
+      },
+      "required": ["userId", "notifType", "title", "message", "unread", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile, phone number, wallet balance, payment settings, and privacy preferences."
+    },
+    "/users/{userId}/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/UserVideo" },
+      "description": "Videos uploaded by the authenticated user."
+    },
+    "/users/{userId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments authored by the authenticated user."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/WalletTransaction" },
+      "description": "Wallet coin transaction ledger for the authenticated user."
+    },
+    "/users/{userId}/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "User notification inbox items."
+    }
+  }
+}

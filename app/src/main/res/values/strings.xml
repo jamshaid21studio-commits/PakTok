@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">PakTok</string>
+    <string name="sign_in_with_google">Continue with Google</string>
+    <string name="sign_in_with_facebook">Continue with Facebook</string>
+    <string name="sign_up_with_phone">Continue with Phone</string>
+    <string name="auth_subtitle">Sign up with your Phone Number, Facebook, or Google Account to post videos, explore sounds, and earn rewards.</string>
+    <string name="sound_banner_prompt">AWAZ ON KARO - Tap for Sound</string>
+    <string name="sound_status_on">Awaz ON</string>
+    <string name="sound_status_muted">Muted</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_friends">Friends</string>
+    <string name="nav_notifications">Notifications</string>
+    <string name="nav_profile">Profile</string>
+    <string name="cd_search">Search videos</string>
+    <string name="cd_wallet">Open wallet</string>
+    <string name="cd_upload">Upload video</string>
+    <string name="cd_like">Like video</string>
+    <string name="cd_comment">Comments</string>
+    <string name="cd_gift">Send gift</string>
+    <string name="cd_share">Share video</string>
+    <string name="cd_save">Save video</string>
+    <string name="cd_profile_avatar">Creator profile</string>
+    <string name="cd_verified_badge">Verified creator badge</string>
+    <string name="cd_close">Close</string>
+    <string name="cd_profile_menu">Open creator settings</string>
+</resources>
